@@ -99,6 +99,35 @@ export async function SiteHeader() {
     );
   }
 
+  if (skin === "christmas") {
+    return (
+      <>
+        <div className="center" style={{ marginBottom: 2 }}>
+          <span className="spin" style={{ fontSize: 32 }}>&#127877;</span>
+          <span className="hotnew blink">HO HO HO!</span>
+          <span className="bob" style={{ fontSize: 28 }}>&#127876;</span>
+          <span className="hotnew" style={{ transform: "rotate(8deg)" }}>JOLLY!</span>
+          <span className="spin" style={{ fontSize: 32 }}>&#127877;</span>
+        </div>
+        <div className="logo shake logo-xmas">LETS WIN A BILLION (FOR CHRISTMAS)</div>
+        <div className="tagline blink">
+          &#127877;&#127876;&#127877; The Official 12-Man $12 Anytime-TD CHRISTMAS Parlay Tracker &#127877;&#127876;&#127877;
+        </div>
+        <div className="center flames">
+          &#10052;&#65039;&#127877;&#127876;&#10052;&#65039;&#127877;&#127876;&#10052;&#65039;
+        </div>
+        <Marquee>
+          WELCOME 2 THE MOST JOLLY FANTASY SITE ON THE ENTIRE WORLD WIDE WEB!!!1!
+          &nbsp; &#127876; ONE DOLLAR IN, A BILLION DOLLARS OUT (RESULTS
+          DEFINITELY NOT GUARANTEED, NAUGHTY OR NICE) &#127876; &nbsp; PICK A
+          GUY. HE SCORES. WE GET PRESENTS. HE MISSES. SANTA SKIPS THE HOUSE.
+          &nbsp; MERRY CHRISTMAS &nbsp; &#11088; SIGN THE NICE-LIST GUESTBOOK
+          &#11088;
+        </Marquee>
+      </>
+    );
+  }
+
   return (
     <>
       <div className="center" style={{ marginBottom: 2 }}>
@@ -228,6 +257,27 @@ export async function CompactHeader() {
     );
   }
 
+  if (skin === "christmas") {
+    return (
+      <>
+        <div className="center" style={{ marginBottom: 2 }}>
+          <span className="spin" style={{ fontSize: 24 }}>&#127877;</span>
+          <span className="bob" style={{ fontSize: 22 }}>&#10052;&#65039;</span>
+          <span className="spin" style={{ fontSize: 24, animationDirection: "reverse" }}>&#127877;</span>
+          <span className="bob" style={{ fontSize: 22 }}>&#10052;&#65039;</span>
+        </div>
+        <Marquee>
+          &#127876; ONE DOLLAR IN, A BILLION DOLLARS OUT (RESULTS DEFINITELY
+          NOT GUARANTEED, NAUGHTY OR NICE) &#127876; PICK A GUY. HE SCORES.
+          WE GET PRESENTS. &nbsp; HO HO HO!!!!
+        </Marquee>
+        <div className="tagline blink">
+          &#127877;&#127876;&#127877; LETS WIN A BILLION &#8212; 12-Man $12 Anytime-TD CHRISTMAS Parlay Tracker &#127877;&#127876;&#127877;
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <Marquee>
@@ -303,7 +353,13 @@ export async function Nav({
 }) {
   const skin = await getActiveSkin();
   const boardIcon =
-    skin === "halloween" ? "\uD83C\uDF83" : skin === "thanksgiving" ? "\uD83E\uDD83" : "\uD83C\uDFE0";
+    skin === "halloween"
+      ? "\uD83C\uDF83"
+      : skin === "thanksgiving"
+      ? "\uD83E\uDD83"
+      : skin === "christmas"
+      ? "\uD83C\uDF84"
+      : "\uD83C\uDFE0";
   return (
     <div className="navbar">
       <Link className="navbtn" href="/" style={active === "board" ? underline : undefined}>
@@ -492,6 +548,43 @@ const SLUMP_TIERS_THANKSGIVING: InsultTier[] = [
   },
 ];
 
+// Christmas flavor of the same escalation -- naughty-list energy instead of
+// a haunting or a dry turkey.
+const SLUMP_TIERS_CHRISTMAS: InsultTier[] = [
+  {
+    max: 3,
+    lines: [
+      "{name} has gone cold for {n} straight weeks. Coal's already wrapped.",
+      "{n} weeks, {n} misses for {name}. Santa's making a list.",
+      "{name} hasn't hit in {n} weeks. Elf on the shelf is taking notes.",
+    ],
+  },
+  {
+    max: 5,
+    lines: [
+      "{n} straight weeks of nothing from {name}. Officially naughty-list material.",
+      "{name} is {n}-for-{n} on whiffing. The stocking's getting lumps of coal.",
+      "{name}'s {n}-week slump is the only thing colder than the North Pole.",
+    ],
+  },
+  {
+    max: 7,
+    lines: [
+      "{n} consecutive weeks of disaster for {name}. Santa canceled the sleigh ride.",
+      "{name} is a certified hazard to this billion -- {n} weeks running, straight off the naughty list.",
+      "The whole league is writing Santa letters ABOUT {name} at this point -- {n} weeks of misses.",
+    ],
+  },
+  {
+    max: Infinity,
+    lines: [
+      "{n} STRAIGHT WEEKS. {name} isn't a manager anymore, he's the lump of coal under the tree.",
+      "{name} has missed {n} weeks in a row. Even the Grinch feels bad for him.",
+      "{n} weeks of pure, uncut failure. {name}, Santa's skipping your chimney this year.",
+    ],
+  },
+];
+
 // Praise for people on a winning (hit) streak -- also escalates, just upward.
 const HEAT_TIERS: InsultTier[] = [
   {
@@ -540,6 +633,8 @@ function streakLine(
       ? SLUMP_TIERS_HALLOWEEN
       : skin === "thanksgiving"
       ? SLUMP_TIERS_THANKSGIVING
+      : skin === "christmas"
+      ? SLUMP_TIERS_CHRISTMAS
       : SLUMP_TIERS;
   const bank = bad ? pickTier(slumpTiers, n) : pickTier(HEAT_TIERS, n);
   let h = seed >>> 0;
@@ -561,7 +656,13 @@ export async function StreakTicker({ rows }: { rows: StreakRow[] }) {
   if (slumping.length === 0 && heating.length === 0) return null;
 
   const coldEmoji =
-    skin === "halloween" ? "\uD83D\uDC80" : skin === "thanksgiving" ? "\uD83E\uDD83" : "\uD83E\uDD98";
+    skin === "halloween"
+      ? "\uD83D\uDC80"
+      : skin === "thanksgiving"
+      ? "\uD83E\uDD83"
+      : skin === "christmas"
+      ? "\uD83E\uDDCA"
+      : "\uD83E\uDD98";
 
   return (
     <div className="streak-ticker">
@@ -608,6 +709,8 @@ export async function FooterJunk() {
           <>&#127875;&#128123; THE CRYPT IS UNDER CONSTRUCTION &#128123;&#127875; PARDON OUR GHOSTS &#127875;&#128123;</>
         ) : skin === "thanksgiving" ? (
           <>&#127811;&#129427; THE DINNER TABLE IS UNDER CONSTRUCTION &#129427;&#127811; PARDON OUR GRAVY &#127811;&#129427;</>
+        ) : skin === "christmas" ? (
+          <>&#127877;&#10052;&#65039; SANTA&apos;S WORKSHOP IS UNDER CONSTRUCTION &#10052;&#65039;&#127877; PARDON OUR ELVES &#127877;&#10052;&#65039;</>
         ) : (
           <>&#9888;&#128679; UNDER CONSTRUCTION &#128679;&#9888; PARDON OUR DUST &#9888;&#128679;</>
         )}
@@ -617,6 +720,8 @@ export async function FooterJunk() {
           ? "\u{1F383}\u{1F383}\u{1F383}\u{1F383}\u{1F383}\u{1F383}\u{1F383}\u{1F383}\u{1F383}\u{1F383}"
           : skin === "thanksgiving"
           ? "\u{1F983}\u{1F342}\u{1F983}\u{1F342}\u{1F983}\u{1F342}\u{1F983}\u{1F342}\u{1F983}\u{1F342}"
+          : skin === "christmas"
+          ? "\u{2744}\u{FE0F}\u{1F385}\u{1F384}\u{2744}\u{FE0F}\u{1F385}\u{1F384}\u{2744}\u{FE0F}\u{1F384}"
           : "\u{1F525}\u{1F525}\u{1F525}\u{1F525}\u{1F525}\u{1F525}\u{1F525}\u{1F525}\u{1F525}\u{1F525}"}
       </div>
 
@@ -628,6 +733,8 @@ export async function FooterJunk() {
             ? "to rise from the grave!"
             : skin === "thanksgiving"
             ? "to the table!"
+            : skin === "christmas"
+            ? "on the nice list!"
             : "so far!"}
         </span>
       </div>
@@ -639,6 +746,8 @@ export async function FooterJunk() {
             ? "SIGN MY CURSED GUESTBOOK"
             : skin === "thanksgiving"
             ? "SIGN MY HARVEST GUESTBOOK"
+            : skin === "christmas"
+            ? "SIGN MY NICE-LIST GUESTBOOK"
             : "SIGN MY GUESTBOOK"}
         </a>{" "}
         &nbsp;|&nbsp;{" "}
@@ -651,6 +760,8 @@ export async function FooterJunk() {
           ? "Best viewed by candlelight at 1024\u00d7768 (RIP IE6, gone but not forgotten)"
           : skin === "thanksgiving"
           ? "Best viewed over leftovers at 1024\u00d7768 (loosen your belt first)"
+          : skin === "christmas"
+          ? "Best viewed by the fireplace at 1024\u00d7768 (stockings optional)"
           : "Best viewed in Internet Explorer 6 at 1024\u00d7768"}
       </div>
       <div>&#169; {new Date().getFullYear()} letswinabillion.com &#8212; Made with Notepad &#10084; &#8212; Powered by VIBES</div>
@@ -665,6 +776,8 @@ export async function FooterJunk() {
           ? "\u{1F383} THANKS 4 VISITING THE CRYPT \u{1F383} COME BACK SOON (OR WE WILL FIND YOU) \u{1F383} DON'T FORGET 2 PAY UR DOLLAR OR FACE THE CURSE \u{1F383} THIS SITE IS 100% HAUNTED \u{1F383}"
           : skin === "thanksgiving"
           ? "\u{1F342} THANKS 4 VISITING THE HARVEST \u{1F342} COME BACK FOR SECONDS \u{1F342} DON'T FORGET 2 PAY UR DOLLAR OR SIT AT THE KIDS TABLE \u{1F342} THIS SITE IS 100% STUFFED \u{1F342}"
+          : skin === "christmas"
+          ? "\u{1F384} THANKS 4 VISITING SANTA'S WORKSHOP \u{1F384} COME BACK SOON (CHECK IT TWICE) \u{1F384} DON'T FORGET 2 PAY UR DOLLAR OR LAND ON THE NAUGHTY LIST \u{1F384} THIS SITE IS 100% JOLLY \u{1F384}"
           : "\u2B50 THANKS 4 VISITING \u2B50 COME BACK SOON \u2B50 DON'T FORGET 2 PAY UR DOLLAR \u2B50 THIS SITE IS 100% RADICAL \u2B50"}
       </Marquee>
     </div>

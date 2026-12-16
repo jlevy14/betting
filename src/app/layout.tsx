@@ -3,6 +3,7 @@ import "./globals.css";
 import { getActiveSkin } from "@/lib/theme";
 import { HalloweenDecor } from "@/components/halloween-decor";
 import { ThanksgivingDecor } from "@/components/thanksgiving-decor";
+import { ChristmasDecor } from "@/components/christmas-decor";
 
 export const metadata: Metadata = {
   title: "LETS WIN A BILLION!!! ~ Official League Parlay Tracker ~",
@@ -26,12 +27,15 @@ export default async function RootLayout({
       ? "halloween-mode"
       : skin === "thanksgiving"
       ? "thanksgiving-mode"
+      : skin === "christmas"
+      ? "christmas-mode"
       : undefined;
   return (
     <html lang="en">
       <body className={bodyClass}>
         {skin === "halloween" ? <HalloweenDecor /> : null}
         {skin === "thanksgiving" ? <ThanksgivingDecor /> : null}
+        {skin === "christmas" ? <ChristmasDecor /> : null}
         {children}
       </body>
     </html>

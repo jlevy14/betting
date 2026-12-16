@@ -1811,6 +1811,353 @@ body.thanksgiving-mode .wrs-name {
 }
 
 /* ======================================================================
+   CHRISTMAS SKIN -- maximum cheese, holiday edition. Toggle with the
+   HO HO HO MODE button, or just visit in December and let the site
+   jingle itself automatically.
+   ====================================================================== */
+
+body.christmas-mode {
+  background-color: #0b2e1a;
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(196, 30, 58, 0.1) 0px,
+      rgba(196, 30, 58, 0.1) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    radial-gradient(circle at 50% -10%, rgba(255, 215, 0, 0.25), transparent 55%);
+}
+body.christmas-mode::before {
+  /* swap the twinkly stars for drifting snow + gold flecks */
+  background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 70px, #ffd700, transparent),
+    radial-gradient(2px 2px at 160px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 50px 160px, #c41e3a, transparent),
+    radial-gradient(1.5px 1.5px at 200px 50px, #fff, transparent);
+  opacity: 0.4;
+}
+
+body.christmas-mode .window {
+  background: #0f3d22;
+  border-color: #0f3d22;
+  border-top-color: #1a5c33;
+  border-left-color: #1a5c33;
+  border-right-color: #051a0e;
+  border-bottom-color: #051a0e;
+  box-shadow: 2px 2px 0 #000, 0 0 16px rgba(196, 30, 58, 0.3);
+}
+body.christmas-mode .titlebar {
+  background: linear-gradient(90deg, #7a0014 0%, #c41e3a 55%, #ffd700 100%);
+  color: #fff8e1;
+  text-shadow: 1px 1px 0 #000, 0 0 6px #c41e3a;
+}
+body.christmas-mode .window-body {
+  background: #0f3d22;
+  color: #f0fff4;
+}
+body.christmas-mode .sunken {
+  background: #051a0e;
+  color: #f0fff4;
+  border-color: #1a5c33 #051a0e #051a0e #1a5c33;
+}
+body.christmas-mode .raised {
+  background: #164a28;
+  border-top-color: #246b3a;
+  border-left-color: #246b3a;
+  border-right-color: #051a0e;
+  border-bottom-color: #051a0e;
+}
+
+body.christmas-mode .logo,
+body.christmas-mode .logo-xmas {
+  background: linear-gradient(#fff8e1, #ffd700 45%, #c41e3a 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px #0b2e1a;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6), 0 0 18px rgba(196, 30, 58, 0.6);
+}
+body.christmas-mode .tagline {
+  color: #ffd700;
+  text-shadow: 0 0 6px rgba(196, 30, 58, 0.6);
+}
+body.christmas-mode .wordart {
+  background: linear-gradient(#fff8e1, #ffd700 45%, #c41e3a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body.christmas-mode marquee {
+  color: #ffd700;
+  background: #051a0e;
+  border-color: #c41e3a;
+}
+
+body.christmas-mode .navbtn,
+body.christmas-mode button.navbtn {
+  background: #164a28;
+  border-top-color: #246b3a;
+  border-left-color: #246b3a;
+  border-right-color: #051a0e;
+  border-bottom-color: #051a0e;
+  color: #ffd700;
+}
+
+body.christmas-mode .payout-box {
+  background: #051a0e;
+  border-color: #c41e3a;
+}
+body.christmas-mode .payout-box::before {
+  content: "\01F384 ";
+}
+body.christmas-mode .payout-box::after {
+  content: " \1F384";
+}
+body.christmas-mode .payout-amount {
+  color: #ffd700;
+  text-shadow: 0 0 10px #ffd700;
+}
+body.christmas-mode .payout-share {
+  color: #fff8e1;
+}
+body.christmas-mode .payout-label {
+  color: #7ddba3;
+}
+body.christmas-mode .jackpot-banner {
+  color: #ffd700;
+  background: #051a0e;
+  border-color: #c41e3a;
+}
+body.christmas-mode .jackpot-banner::before {
+  content: "\01F385 ";
+}
+body.christmas-mode .jackpot-banner::after {
+  content: " \1F385";
+}
+body.christmas-mode .dead {
+  color: #c41e3a;
+  background: #051a0e;
+  border-color: #c41e3a;
+}
+body.christmas-mode .dead::before {
+  content: "\02744 ";
+}
+
+body.christmas-mode table.board th {
+  background: #7a0014;
+  color: #ffd700;
+}
+body.christmas-mode table.board tr:nth-child(even) td {
+  background: #0f3d22;
+  color: #f0fff4;
+  border-color: #1a5c33;
+}
+body.christmas-mode table.board tr:nth-child(odd) td {
+  background: #0a2b18;
+  color: #f0fff4;
+  border-color: #1a5c33;
+}
+
+body.christmas-mode .shame-wall {
+  border-color: #c41e3a;
+  background: repeating-linear-gradient(45deg, #7a0014, #7a0014 12px, #4a000c 12px, #4a000c 24px);
+  box-shadow: 0 0 0 3px #000, 0 0 18px #c41e3a;
+}
+body.christmas-mode .shame-title {
+  color: #ffd700;
+  text-shadow: 0 0 6px #c41e3a, 2px 2px 0 #000;
+}
+body.christmas-mode .shame-list li {
+  background: #051a0e;
+  border-left-color: #c41e3a;
+}
+body.christmas-mode .shame-name {
+  color: #ffd700;
+  text-shadow: 1px 1px 0 #c41e3a;
+}
+body.christmas-mode .shame-foot {
+  color: #ffd700;
+}
+
+body.christmas-mode .miss-scroller {
+  background: #051a0e;
+  border-color: #c41e3a;
+  color: #f0fff4;
+  box-shadow: 0 0 10px #c41e3a;
+}
+body.christmas-mode .streak-hot {
+  background: #0a2b18;
+  border-color: #7ddba3;
+  color: #e6fff0;
+  box-shadow: 0 0 10px #7ddba3;
+}
+body.christmas-mode .streak-cold {
+  background: #4a000c;
+  border-color: #c41e3a;
+  color: #ffe0e6;
+  box-shadow: 0 0 10px #c41e3a;
+}
+
+body.christmas-mode .footer-junk {
+  color: #ffd700;
+}
+body.christmas-mode .counter {
+  background: #000;
+  color: #ffd700;
+  border-color: #c41e3a;
+}
+body.christmas-mode .construction {
+  color: #ffd700;
+}
+body.christmas-mode hr.fancy {
+  background: repeating-linear-gradient(90deg, #c41e3a 0 10px, #0f5132 10px 20px, #051a0e 20px 30px, #ffd700 30px 40px);
+}
+
+body.christmas-mode .wrs-modal {
+  background: repeating-linear-gradient(45deg, #7a0014, #7a0014 14px, #4a000c 14px, #4a000c 28px);
+  border-color: #c41e3a;
+  box-shadow: 0 0 30px #c41e3a;
+}
+body.christmas-mode .wrs-title {
+  color: #ffd700;
+}
+body.christmas-mode .wrs-dead {
+  color: #c41e3a;
+  text-shadow: 0 0 8px #c41e3a;
+}
+body.christmas-mode .wrs-list li {
+  background: #051a0e;
+  border-left-color: #c41e3a;
+  color: #f0fff4;
+}
+body.christmas-mode .wrs-name {
+  color: #ffd700;
+  text-shadow: 1px 1px 0 #c41e3a;
+}
+
+/* ---- the decorative overlay: drifting snowflakes + sleighing Santas ---- */
+.xmas-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-12vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(45vh) translateX(4vw) rotate(180deg);
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(110vh) translateX(-3vw) rotate(360deg);
+    opacity: 0;
+  }
+}
+.xmas-flake {
+  position: absolute;
+  top: 0;
+  font-size: 22px;
+  animation-name: snowfall;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 4px #000);
+}
+.xmas-flake-1 {
+  left: 5vw;
+  animation-duration: 15s;
+  animation-delay: 0s;
+}
+.xmas-flake-2 {
+  left: 24vw;
+  font-size: 16px;
+  animation-duration: 19s;
+  animation-delay: -6s;
+}
+.xmas-flake-3 {
+  left: 48vw;
+  font-size: 18px;
+  animation-duration: 13s;
+  animation-delay: -3s;
+}
+.xmas-flake-4 {
+  left: 70vw;
+  font-size: 15px;
+  animation-duration: 21s;
+  animation-delay: -11s;
+}
+.xmas-flake-5 {
+  left: 90vw;
+  font-size: 19px;
+  animation-duration: 17s;
+  animation-delay: -8s;
+}
+
+@keyframes santasleigh {
+  0% {
+    transform: translate(-10vw, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(28vw, -5vh) rotate(-4deg);
+  }
+  50% {
+    transform: translate(58vw, 3vh) rotate(4deg);
+  }
+  75% {
+    transform: translate(84vw, -2vh) rotate(-3deg);
+  }
+  100% {
+    transform: translate(112vw, 1vh) rotate(0deg);
+  }
+}
+.xmas-santa {
+  position: absolute;
+  left: 0;
+  font-size: 30px;
+  animation-name: santasleigh;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 4px #000);
+}
+.xmas-santa-1 {
+  top: 12vh;
+  animation-duration: 18s;
+  animation-delay: 0s;
+}
+.xmas-santa-2 {
+  top: 55vh;
+  font-size: 22px;
+  animation-duration: 24s;
+  animation-delay: -9s;
+}
+
+@media (max-width: 640px) {
+  .xmas-flake {
+    font-size: 14px;
+  }
+  .xmas-santa {
+    font-size: 20px;
+  }
+}
+
+/* ======================================================================
    RILEY STICKER -- a permanent, fully biased note. Not seasonal, not
    up for debate.
    ====================================================================== */
